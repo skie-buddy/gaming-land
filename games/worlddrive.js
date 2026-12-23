@@ -178,11 +178,11 @@ window.GL_GAMES["worlddrive"]=function(el,api){
 
     /* ---------- HUD ---------- */
     var hud=document.createElement("div");
-    hud.style.cssText="position:absolute;inset:0;pointer-events:none;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)";
+    hud.style.cssText="position:absolute;inset:0;z-index:4;pointer-events:none;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)";
     hud.innerHTML=
-      "<div id='wdInfo' style='position:absolute;top:10px;left:12px;font-size:15px;line-height:1.5'></div>"+
-      "<canvas id='wdMap' width='118' height='118' style='position:absolute;top:10px;right:10px;border-radius:50%;background:rgba(10,20,35,.55);border:2px solid rgba(255,255,255,.5)'></canvas>"+
-      "<div id='wdSpeed' style='position:absolute;right:16px;bottom:12px;font-size:34px;text-align:right'></div>"+
+      "<div id='wdInfo' style='position:absolute;top:10px;left:12px;max-width:55%;font-size:clamp(12px,2.5vw,15px);line-height:1.5;pointer-events:none'></div>"+
+      "<canvas id='wdMap' width='118' height='118' style='position:absolute;top:10px;right:10px;width:min(120px,30vw) !important;height:min(120px,30vw) !important;max-width:120px;max-height:120px;z-index:5;pointer-events:none;border-radius:50%;background:rgba(10,20,35,.55);border:2px solid rgba(255,255,255,.5)'></canvas>"+
+      "<div id='wdSpeed' style='position:absolute;right:16px;bottom:12px;font-size:clamp(22px,5vw,34px);text-align:right;pointer-events:none'></div>"+
       "<div id='wdBar' style='position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:auto;max-width:70%'></div>";
     view.appendChild(hud);
     var infoEl=hud.querySelector("#wdInfo"),speedEl=hud.querySelector("#wdSpeed"),
