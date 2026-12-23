@@ -7,7 +7,7 @@ const save=()=>localStorage.setItem(LS,JSON.stringify(store));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const byId=id=>GL_CATALOGUE.find(g=>g.id===id);
 let cleanup=null, paused=false, hooks={};
-function stopGame(){ if(cleanup){try{cleanup()}catch(e){} cleanup=null;} hooks={}; paused=false; }
+function stopGame(){ if(cleanup){try{cleanup()}catch(e){} cleanup=null;} hooks={}; paused=false; document.body.classList.remove("playing","portraitGame"); if(window.__glReleaseTouch)window.__glReleaseTouch(); }
 let AC=null;
 function beep(f,d){ if(!store.sound)return; try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||600;o.type="square";g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(d||.12));o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.12));}catch(e){} }
 function card(g){
@@ -81,22 +81,41 @@ function play(id){
  const DEFKEYS={p1:{up:"KeyW",left:"KeyA",down:"KeyS",right:"KeyD",a:"KeyF",b:"KeyG",c:"KeyR"},p2:{up:"ArrowUp",left:"ArrowLeft",down:"ArrowDown",right:"ArrowRight",a:"Numpad1",b:"Numpad2",c:"Numpad3"}};
  let KEYS; try{KEYS=JSON.parse(localStorage.getItem("gl-keys")||"null")||JSON.parse(JSON.stringify(DEFKEYS))}catch(e){KEYS=JSON.parse(JSON.stringify(DEFKEYS))}
  const keyName=c=>c.replace("Key","").replace("Arrow","").replace("Numpad","Num");
- app.innerHTML=`<div class="player"><a href="#/">← All games</a><h2>${g.emoji} ${g.title}</h2>
- <p class="sub">${g.desc}<br>🎮 Controls: ${g.controls} · Mode: ${g.mode}${g.local2p?' · <b>LOCAL 2 PLAYER – ONE KEYBOARD</b> (desktop keyboard recommended)':""}<br>🎯 Objective: ${g.desc} Rounds/laps as shown in game · Difficulty selectable below.</p>
+ const isTouch=("ontouchstart" in window)||navigator.maxTouchPoints>0;
+ const ctrlPref=localStorage.getItem("gl-ctrl")||"auto";
+ const touchOn=ctrlPref==="touch"||(ctrlPref==="auto"&&isTouch);
+ document.body.classList.toggle("touchOn",touchOn);
+ const landscapeGame=["Racing","Fighting","Action"].includes(g.cat)||g.ow;
+ app.innerHTML=`<div class="player"><div class="setupPanel"><a href="#/">← All games</a><h2>${g.emoji} ${g.title}</h2>
+ <p class="sub">${g.desc}<br>🎮 Controls: ${g.controls} · Mode: ${g.mode}${g.local2p?' · <b>LOCAL 2 PLAYER – ONE KEYBOARD</b> (desktop keyboard recommended; on phone single-player vs AI with touch)':""}<br>🎯 Objective: ${g.desc}</p>
  ${twoP?`<div class="keypanel" id="keyPanel"></div>`:""}
  <div class="hud">
-  <label>Difficulty <select id="diff"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></label>
-  ${twoP?`<label>Mode <select id="mode"><option value="single">Single player / vs AI</option><option value="2p" ${g.local2p?"selected":""}>👥 Two players (same PC)</option></select></label>
+  <label>Difficulty <select id="diff"><option value="easy" ${isTouch&&g.ow?"selected":""}>Easy${g.ow?" (low graphics)":""}</option><option value="normal" ${isTouch&&g.ow?"":"selected"}>Normal</option><option value="hard">Hard</option></select></label>
+  ${twoP?`<label>Mode <select id="mode"><option value="single">Single player / vs AI</option><option value="2p" ${g.local2p&&!isTouch?"selected":""}>👥 Two players (same PC)</option></select></label>
   <input type="text" id="p1" placeholder="Player 1 name" size="10"><input type="text" id="p2" placeholder="Player 2 name" size="10">`:""}
+  <label>Controls <select id="ctrlPref"><option value="auto">Auto</option><option value="touch">Touch</option><option value="keyboard">Keyboard</option></select></label>
   <button class="btn" id="startBtn">▶ Start</button>
-  <button class="btn2" id="pauseBtn">⏸ Pause</button>
-  <button class="btn2" id="restartBtn">↻ Restart</button>
-  <button class="btn2" id="soundBtn">${store.sound?"🔊 Sound on":"🔇 Sound off"}</button>
-  <button class="btn2" id="fsBtn">⛶ Fullscreen</button>
+ </div></div>
+ <div class="stageWrap" id="stageWrap">
+  <div class="topbar"><span class="chip" id="topScore">Score: 0</span><button id="menuBtn" aria-label="Pause menu">☰</button></div>
+  <div class="rotateHint">📱↔️ Rotate phone for bigger view</div>
+  <div class="stage" id="stage"><p style="text-align:center;color:#aab4d8">Press ▶ Start to play ${g.title}</p></div>
+  <div class="touchUI" id="touchUI"></div>
+  <div class="pauseMenu" id="pauseMenu"><div class="row"><h3>⏸ ${g.title}</h3>
+   <button class="btn" id="resumeBtn">▶ Resume</button>
+   <button class="btn2" id="restartBtn">↻ Restart</button>
+   <button class="btn2" id="soundBtn">${store.sound?"🔊 Sound on":"🔇 Sound off"}</button>
+   <button class="btn2" id="fsBtn">⛶ Fullscreen</button>
+   <label>Controls <select id="ctrlPref2"><option value="auto">Auto</option><option value="touch">Touch</option><option value="keyboard">Keyboard</option></select></label>
+   <a class="btn2" href="#/" style="text-align:center;text-decoration:none">← Exit to Gaming Land</a>
+  </div></div>
  </div>
- <div class="hud"><span class="score" id="score">Score: 0</span><span id="info"></span><span class="sub">🏆 Best: ${store.best[id]||0}</span></div>
- <div class="stage" id="stage"><p style="text-align:center;color:#aab4d8">Press ▶ Start to play ${g.title}</p></div>
+ <div class="hud setupPanel"><span class="score" id="score">Score: 0</span><span id="info"></span><span class="sub">🏆 Best: ${store.best[id]||0}</span>
+ <button class="btn2" id="pauseBtn">⏸ Pause</button></div>
  <div id="endBox"></div></div>`;
+ $("#ctrlPref").value=ctrlPref; $("#ctrlPref2").value=ctrlPref;
+ const setCtrl=v=>{localStorage.setItem("gl-ctrl",v);const on=v==="touch"||(v==="auto"&&isTouch);document.body.classList.toggle("touchOn",on);$("#ctrlPref").value=v;$("#ctrlPref2").value=v;};
+ $("#ctrlPref").onchange=e=>setCtrl(e.target.value); $("#ctrlPref2").onchange=e=>setCtrl(e.target.value);
  const stage=$("#stage");
  if(twoP){ const kp=$("#keyPanel");
   const renderKeys=()=>{ kp.innerHTML=`<b>⌨️ Controls</b> <span class="sub">Click a key button, then press a new key to remap. P2 action fallback: , . / always work.</span><div class="keygrid">`+
@@ -105,11 +124,54 @@ function play(id){
    kp.querySelectorAll(".keybtn").forEach(b=>b.onclick=()=>{ b.textContent="press key…"; const h=e=>{e.preventDefault();KEYS[b.dataset.pl][b.dataset.act]=e.code;localStorage.setItem("gl-keys",JSON.stringify(KEYS));window.removeEventListener("keydown",h,true);renderKeys();}; window.addEventListener("keydown",h,true); });
    $("#keyReset").onclick=()=>{KEYS=JSON.parse(JSON.stringify(DEFKEYS));localStorage.removeItem("gl-keys");renderKeys();}; };
   renderKeys(); }
+
+ const activeKeys=new Map();
+ function sendKey(code,down){ const key=code.startsWith("Key")?code.slice(3).toLowerCase():code==="Space"?" ":code;
+   document.dispatchEvent(new KeyboardEvent(down?"keydown":"keyup",{code:code,key:key,bubbles:true,cancelable:true})); }
+ function releaseTouch(){ activeKeys.forEach((v,code)=>sendKey(code,false)); activeKeys.clear();
+   document.querySelectorAll(".tbtn2.on").forEach(b=>b.classList.remove("on")); }
+ window.__glReleaseTouch=releaseTouch;
+ function visHandler(){ if(document.hidden){ releaseTouch(); if(document.body.classList.contains("playing")&&!paused){paused=true;if(hooks.pause)hooks.pause();const pb=$("#pauseBtn");if(pb)pb.textContent="▶ Resume";} } }
+ function bindBtn(el,code){ const ids=new Set();
+   const dn=e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){} ids.add(e.pointerId);
+     if(!activeKeys.has(code)){activeKeys.set(code,1);sendKey(code,true);} el.classList.add("on");};
+   const up=e=>{e.preventDefault();ids.delete(e.pointerId);if(ids.size===0){el.classList.remove("on");
+     if(activeKeys.delete(code))sendKey(code,false);}};
+   el.addEventListener("pointerdown",dn);["pointerup","pointercancel","lostpointercapture"].forEach(t=>el.addEventListener(t,up));
+   el.addEventListener("contextmenu",e=>e.preventDefault()); }
+ function mkBtn(label,code,cls){const b=document.createElement("button");b.type="button";b.className="tbtn2 "+(cls||"");b.innerHTML=label;b.setAttribute("aria-label",label.replace(/<[^>]+>/g,""));bindBtn(b,code);return b;}
+ function cluster(btns){const d=document.createElement("div");d.className="cluster";btns.forEach(b=>d.appendChild(b));return d;}
+ function buildTouchUI(){ const ui=$("#touchUI"); if(!ui)return; ui.innerHTML=""; releaseTouch();
+   const driving=["worlddrive","highway"].includes(id)||g.cat==="Racing";
+   const character=!!g.ow&&id!=="worlddrive";
+   const action=["space","zombie","treasure","runner","fighter"].includes(id)||["Fighting","Sports"].includes(g.cat)||g.local2p;
+   if(character){ ui.style.display="none"; return; } /* openworld3d has own joystick */
+   ui.style.display="";
+   if(driving){ ui.appendChild(cluster([mkBtn("◀","KeyA"),mkBtn("▶","KeyD")]));
+     ui.appendChild(cluster([mkBtn("🛑<br>Hand","Space","small"),mkBtn("▼<br>Brake","KeyS","brake"),mkBtn("▲<br>Gas","KeyW","gas")])); }
+   else if(action){ const joy=document.createElement("div");joy.className="joy";joy.innerHTML='<div class="joyKnob"></div>';
+     let jid=null;const knob=joy.querySelector(".joyKnob");const dirs={KeyW:0,KeyA:0,KeyS:0,KeyD:0};
+     const setDir=(c,on)=>{if(dirs[c]!==on){dirs[c]=on;if(on){activeKeys.set(c,1);sendKey(c,true);}else if(activeKeys.delete(c))sendKey(c,false);}};
+     const move=e=>{const r=joy.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/(r.width/2),dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
+       knob.style.transform=`translate(calc(-50% + ${Math.max(-34,Math.min(34,dx*34))}px),calc(-50% + ${Math.max(-34,Math.min(34,dy*34))}px))`;
+       setDir("KeyA",dx<-0.35?1:0);setDir("KeyD",dx>0.35?1:0);setDir("KeyW",dy<-0.35?1:0);setDir("KeyS",dy>0.35?1:0);};
+     joy.addEventListener("pointerdown",e=>{e.preventDefault();jid=e.pointerId;try{joy.setPointerCapture(jid)}catch(_){}move(e);});
+     joy.addEventListener("pointermove",e=>{if(e.pointerId===jid)move(e);});
+     const jup=e=>{if(e.pointerId!==jid)return;jid=null;knob.style.transform="translate(-50%,-50%)";["KeyW","KeyA","KeyS","KeyD"].forEach(c=>setDir(c,0));};
+     ["pointerup","pointercancel","lostpointercapture"].forEach(t=>joy.addEventListener(t,jup));
+     ui.appendChild(cluster([joy]));
+     ui.appendChild(cluster([mkBtn("B","KeyG","small"),mkBtn("A","KeyF"),mkBtn("⬆","Space")])); }
+   /* tap-based games: no overlay buttons needed */
+ }
+ window.addEventListener("blur",releaseTouch);
+ window.addEventListener("resize",()=>{document.body.classList.toggle("portraitGame",landscapeGame&&window.innerHeight>window.innerWidth);});
  function launch(){
-   stopGame(); $("#endBox").innerHTML=""; $("#score").textContent="Score: 0"; $("#info").textContent=""; paused=false; $("#pauseBtn").textContent="⏸ Pause";
+   stopGame(); $("#endBox").innerHTML=""; $("#score").textContent="Score: 0"; const ts=$("#topScore"); if(ts)ts.textContent="Score: 0"; $("#info").textContent=""; paused=false; $("#pauseBtn").textContent="⏸ Pause";
+   document.body.classList.add("playing"); document.body.classList.toggle("portraitGame",landscapeGame&&window.innerHeight>window.innerWidth);
+   buildTouchUI();
    const api={id:id,game:g,keys:KEYS,difficulty:$("#diff").value,mode:twoP?$("#mode").value:"single",
      names:[($("#p1")?.value||"Player 1"),($("#p2")?.value||"Player 2")],
-     setScore:n=>{$("#score").textContent="Score: "+Math.round(n);},
+     setScore:n=>{$("#score").textContent="Score: "+Math.round(n);const t=$("#topScore");if(t)t.textContent="Score: "+Math.round(n);},
      setInfo:t=>{$("#info").textContent=t;},
      beep, rand:(a,b)=>a+Math.random()*(b-a),
      onPause:f=>hooks.pause=f,onResume:f=>hooks.resume=f,onRestart:f=>hooks.restart=f,
@@ -127,7 +189,11 @@ function play(id){
  $("#restartBtn").onclick=()=>{ if(hooks.restart)hooks.restart(); else launch(); };
  $("#pauseBtn").onclick=e=>{ paused=!paused; if(paused&&hooks.pause)hooks.pause(); if(!paused&&hooks.resume)hooks.resume(); e.target.textContent=paused?"▶ Resume":"⏸ Pause"; };
  $("#soundBtn").onclick=e=>{ store.sound=!store.sound; save(); e.target.textContent=store.sound?"🔊 Sound on":"🔇 Sound off"; };
- $("#fsBtn").onclick=()=>{ const el=$(".stage"); if(el.requestFullscreen)el.requestFullscreen().catch(()=>{}); };
+ $("#fsBtn").onclick=()=>{ const el=$("#stageWrap"); if(el.requestFullscreen)el.requestFullscreen().catch(()=>{}); $("#pauseMenu").classList.remove("open"); };
+ $("#menuBtn").onclick=()=>{ if(!paused)$("#pauseBtn").click(); $("#pauseMenu").classList.add("open"); };
+ $("#resumeBtn").onclick=()=>{ $("#pauseMenu").classList.remove("open"); if(paused)$("#pauseBtn").click(); };
+ $("#restartBtn").addEventListener("click",()=>$("#pauseMenu").classList.remove("open"));
+ document.addEventListener("visibilitychange",visHandler);
 }
 function router(){
  const h=location.hash||"#/", parts=h.replace("#/","").split("/");

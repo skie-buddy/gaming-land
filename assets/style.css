@@ -33,3 +33,93 @@ footer{color:#8b96bd;text-align:center;padding:30px;font-size:13px;line-height:1
 .keygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
 .keybtn{padding:4px 10px;font-size:13px}
 @media(max-width:640px){.keygrid{grid-template-columns:1fr}}
+
+/* ===== Mobile gaming experience (2026-12-23) ===== */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+.nav a{min-height:44px;display:inline-flex;align-items:center}
+.search{min-height:44px;font-size:16px}
+.play{min-height:48px;display:flex;align-items:center;justify-content:center}
+.fav{width:44px;height:44px}
+.btn,.btn2,select,input[type=text]{min-height:44px}
+.stage{position:relative}
+.stageWrap{position:relative}
+.topbar{display:none}
+.pauseMenu{display:none}
+.touchUI{display:none}
+.rotateHint{display:none}
+@media(max-width:820px){
+ main{padding:12px 10px calc(40px + env(safe-area-inset-bottom))}
+ header .nav{gap:2px;padding:6px 8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ header .nav::-webkit-scrollbar{display:none}
+ .logo{font-size:18px;white-space:nowrap}
+ .nav a{padding:6px 8px;font-size:13px;white-space:nowrap}
+ .search{position:absolute;left:8px;right:8px;top:calc(100% - 52px);width:auto;min-width:0}
+ header{padding-bottom:56px}
+ .hero{padding:24px 16px}.hero h1{font-size:34px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(min(150px,44vw),1fr));gap:10px}
+ .thumb{height:88px;font-size:42px}.card p{min-height:0}
+ h2{font-size:20px;margin:24px 0 10px}
+ .filters{gap:8px}.filters label{flex:1 1 42%}.filters select{width:100%}
+ .player{max-width:none}
+ .player h2{margin:8px 0 4px;font-size:22px}
+ .hud{gap:8px}.hud>*{flex:1 1 auto}
+ .keypanel{font-size:14px;line-height:1.6}
+ /* playing: immersive */
+ body.playing header,body.playing footer{display:none}
+ body.playing main{padding:0;max-width:none}
+ body.playing .player{height:100dvh;display:flex;flex-direction:column}
+ body.playing .setupPanel,body.playing .player>h2,body.playing .player>.sub,body.playing .player>a{display:none!important}
+ body.playing .stageWrap{flex:1;min-height:0}
+ body.playing .stage{height:100%;border:0;border-radius:0;padding:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom));overflow:auto}
+ body.playing .stage canvas{max-height:100%;margin:auto}
+ .topbar{display:none}
+ body.playing .topbar{display:flex;position:absolute;top:calc(6px + env(safe-area-inset-top));left:8px;right:8px;z-index:40;align-items:center;gap:8px;pointer-events:none}
+ .topbar .chip{background:rgba(10,14,30,.78);border:1px solid #35407a;border-radius:999px;padding:8px 12px;font-weight:800;font-size:14px;pointer-events:auto;max-width:62vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .topbar button{margin-left:auto;pointer-events:auto;width:48px;height:48px;border-radius:50%;border:1px solid #35407a;background:rgba(10,14,30,.85);color:#fff;font-size:20px}
+ .pauseMenu{position:absolute;inset:0;z-index:50;background:rgba(5,8,20,.92);padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));overflow:auto}
+ .pauseMenu.open{display:block}
+ .pauseMenu h3{margin:4px 0 14px;font-size:22px}
+ .pauseMenu .row{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:auto}
+ .pauseMenu button,.pauseMenu select,.pauseMenu input{min-height:52px;font-size:16px;width:100%}
+ .rotateHint{position:absolute;left:50%;transform:translateX(-50%);top:calc(62px + env(safe-area-inset-top));z-index:39;background:rgba(10,14,30,.85);border:1px solid #facc15;color:#fde68a;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;white-space:nowrap}
+ body.playing.portraitGame .rotateHint{display:block}
+ /* generic touch controls */
+ .touchUI{position:absolute;inset:auto 0 0 0;z-index:35;justify-content:space-between;align-items:flex-end;padding:0 calc(10px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));pointer-events:none}
+ body.playing.touchOn .touchUI{display:flex}
+ .touchUI .cluster{display:flex;gap:10px;align-items:flex-end;pointer-events:none}
+ .tbtn2{pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;width:68px;height:68px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(15,23,48,.72);color:#fff;font-size:24px;font-weight:900;display:grid;place-items:center}
+ .tbtn2.small{width:54px;height:54px;font-size:13px}
+ .tbtn2.gas{width:78px;height:96px;border-radius:20px;background:rgba(22,101,52,.8);font-size:15px}
+ .tbtn2.brake{width:68px;height:84px;border-radius:20px;background:rgba(153,27,27,.8);font-size:14px}
+ .tbtn2.on{background:#facc15;color:#111}
+ .joy{pointer-events:auto;touch-action:none;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.3);position:relative}
+ .joyKnob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.55);transform:translate(-50%,-50%)}
+ /* hide duplicate in-game pads when shell touch UI active */
+ body.touchOn .stage .touch{display:none!important}
+ .stage button{min-height:44px}
+}
+@media(max-width:820px) and (orientation:landscape){
+ .tbtn2{width:58px;height:58px}.tbtn2.gas{height:76px}.joy{width:104px;height:104px}
+ body.playing.portraitGame .rotateHint{display:none}
+}
+@media(min-width:821px){.touchUI,.topbar,.pauseMenu,.rotateHint{display:none!important}}
+@media(max-width:820px){
+ body.playing .glPad,body.playing .glHelp{display:none!important}
+ body.playing #wdBar{bottom:calc(112px + env(safe-area-inset-bottom))!important;max-width:56%!important}
+ body.playing #wdBar button{padding:6px 9px!important;font-size:12px!important;min-height:36px}
+ body.playing #wdSpeed{bottom:calc(112px + env(safe-area-inset-bottom))!important}
+ body.playing #wdMap{top:calc(62px + env(safe-area-inset-top))!important;width:min(92px,26vw)!important;height:min(92px,26vw)!important}
+ body.playing #wdInfo{top:calc(62px + env(safe-area-inset-top))!important;max-width:52%!important}
+ body.playing #owBar{bottom:calc(112px + env(safe-area-inset-bottom))!important;max-width:56%!important}
+ body.playing #owBar button{padding:6px 9px!important;font-size:12px!important;min-height:36px}
+ .stage{overscroll-behavior:contain}
+}
+@media(max-width:389px){
+ .tbtn2{width:56px;height:56px;font-size:20px}
+ .tbtn2.small{width:46px;height:46px;font-size:11px}
+ .tbtn2.gas{width:64px;height:82px}
+ .tbtn2.brake{width:56px;height:72px}
+ .touchUI .cluster{gap:7px}
+ .joy{width:104px;height:104px}
+}
