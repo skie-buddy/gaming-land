@@ -1,6 +1,6 @@
 # 🎮 GAMING LAND — The Ultimate Online Gaming Universe
 
-15 free, original, playable browser games. No download, no account, no ads, no gambling.
+54 free, original, playable browser games. No download, no account, no ads, no gambling.
 Progress (favourites, high scores, recently played, achievements) is saved in your
 browser's localStorage only.
 
@@ -27,6 +27,31 @@ browser's localStorage only.
 
 Platform: search, categories, favourites (My Games), continue playing, recommended,
 daily challenge, achievements, difficulty select, sound on/off, fullscreen, pause/restart.
+Filters by players / category / mode (local, single, vs AI) / difficulty / duration.
+
+## Expansion (2026-12-23): LOCAL MULTIPLAYER – PLAY TOGETHER
+39 new games, all labelled **LOCAL 2 PLAYER – ONE KEYBOARD** where applicable:
+- **2P Racing (7):** Split Screen Racing, Mini Car Championship (3 tracks),
+  Formula Battle, Motorcycle Duel, Traffic Challenge, Drift Battle, Crazy Kart.
+- **2P Fighting (7 new + Shadow Fighter):** Street Battle, Martial Arts Duel,
+  Robot Arena, Boxing Championship, Sword Duel, Stickman Battle, Elemental Fighters.
+  Health/meter, block/dodge, specials, best-of-3, vs AI or 2P.
+- **Card Battles (4):** Monster, Elemental, Fantasy Hero, Magic Spell — deck
+  archetypes, HP, energy, abilities/combos, strategic AI, 2P hotseat (hidden hands).
+- **Board Games (10 new + Chess):** Checkers, Reversi, Connect Four, Tic-Tac-Toe,
+  Ludo (simplified, stated in-game), Snakes & Ladders, Gomoku, Dots & Boxes,
+  Mancala, Nine Men's Morris. Minimax/heuristic AI, undo in single mode.
+- **Strategy (4 new + Tower Guardian):** Kingdom Conquest, City Builder,
+  Naval Warfare, Turn-Based War.
+- **Casual 2P Sports (7):** Air Hockey, Table Tennis, Basketball Shootout,
+  Penalty Shootout, Sumo Duel, Reaction Battle, Tug of War.
+
+**Controls (same PC):** Player 1 WASD + F/G/R · Player 2 Arrow keys +
+Numpad 1/2/3, with `,` `.` `/` always working as P2 actions for laptops without a
+numpad. Both players can hold keys simultaneously. Controls are shown before
+starting and can be **remapped** on each 2-player game page (click a key button,
+press a new key; saved in localStorage). Keyboard 2P games are desktop-first;
+single-player modes include touch controls where practical.
 
 ## Run locally
 Any static server, e.g. `python3 -m http.server` in this folder, then open
@@ -42,7 +67,11 @@ http://localhost:8000 — or just open `index.html` (service worker needs http/h
   emoji thumbnail + hue, mode, difficulty, controls, flags). Add a game = add an entry.
 - `assets/app.js` — platform shell: routing, home sections, search, favourites,
   scores/achievements (localStorage), game player (lazy-loads each game file on open).
-- `games/<id>.js` — one self-contained file per game, loaded only when opened.
+- `games/<id>.js` — one self-contained file per original game, loaded only when opened.
+- Shared engines register several catalogue variants via the entry's `src` field:
+  `race2p.js` (7 racing), `fight2p.js` (7 fighting), `cards.js` (4),
+  `board.js` (10), `strategy2.js` (4), `casual2p.js` (7). Each variant has its
+  own track/characters/deck/rules/stats — no placeholder cards.
 
 ### Add a new game (template)
 ```js
@@ -65,8 +94,10 @@ Then add a catalogue entry with `id:'mygame'` — it appears everywhere automati
 The catalogue scales to 50–100+ games without redesign.
 
 ## Multiplayer
-**Working now: local multiplayer** — Shadow Fighter, Chess Arena and Memory Match
-support two players on the same device (pass-and-play / shared keyboard).
+**Working now: local multiplayer** — 42 games support two players on the same
+device: shared-keyboard realtime games (racing, fighting, casual sports) and
+hotseat turn-based games (cards, board, strategy) with hidden-hand/board
+pass-device screens where needed.
 
 **Online multiplayer is NOT deployed** (GitHub Pages is static — no server).
 To add genuine online rooms later:
@@ -81,7 +112,22 @@ To add genuine online rooms later:
    games (Fighter, Highway) need tick-based state sync + client prediction.
 4. Never fake it: only label a game "online" once the server is live.
 
-## Testing report (2026-12-23)
+## Testing report — expansion (2026-12-23)
+- `node --check`: all platform + game/engine files pass.
+- Catalogue: 54 unique entries; every entry's game file exists and registers
+  `GL_GAMES[id]` (script-verified, 0 missing).
+- Engines: board logic 71 tests (minimax, flips, captures, mills, AI-vs-AI
+  termination), card logic (energy, synergy, taunt/shield, AI lethal),
+  strategy/casual 25 assertions, race/fight logic + AI completes every race
+  variant and fight matches resolve; DOM-stub smoke tests mount/pause/restart/
+  cleanup every new game in single + 2P, incl. simultaneous keys and
+  Comma/Period fallback.
+- HTTP serve check: index/assets/games return 200.
+- Not done: real-keyboard rollover test and visual click-through in a real
+  browser — some cheap keyboards drop simultaneous keys (hardware limit);
+  recommended check after deploy.
+
+## Testing report (original 15, 2026-12-23)
 - JS syntax (`node --check`): all platform + 15 game files pass.
 - Catalogue completeness: 15 entries, every `games/<id>.js` exists and registers
   `GL_GAMES['<id>']` — verified by script.
@@ -96,6 +142,8 @@ To add genuine online rooms later:
   width — recommended after deploy.
 
 ## Honest limits
+- Ludo is a simplified 2-token version (stated in-game); City Builder 2P is a
+  shared-city building contest, not two separate cities.
 - Chess AI is a simple depth-2 minimax (easy = depth 1 + blunders): good for casual
   play, not a strong engine.
 - Trending/popular sections use editor flags + your local play counts (no server,
