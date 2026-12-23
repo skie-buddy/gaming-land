@@ -170,10 +170,10 @@ window.GL_GAMES["worlddrive"]=function(el,api){
     var Q={low:{rad:2,seg:14,objs:0.55,pixel:1},medium:{rad:2,seg:20,objs:1,pixel:1.5},high:{rad:3,seg:24,objs:1.35,pixel:2}}[quality];
 
     var view=document.createElement("div");
-    view.style.cssText="position:relative;width:100%;height:min(68vh,560px);min-height:340px";
+    view.style.cssText="position:relative;width:100%;height:"+(innerWidth<820?"calc(100dvh - 12px)":"min(68vh,560px)")+";min-height:"+(innerWidth<820?"0":"340px");
     wrap.appendChild(view);
     var renderer=new THREE.WebGLRenderer({antialias:quality!=="low"});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,Q.pixel));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,Q.pixel,(("ontouchstart" in window)||innerWidth<820)?1.5:2));
     renderer.shadowMap.enabled=quality==="high";
     view.appendChild(renderer.domElement);
     renderer.domElement.style.cssText="width:100%;height:100%;display:block;touch-action:none";
@@ -335,7 +335,7 @@ window.GL_GAMES["worlddrive"]=function(el,api){
     /* touch controls */
     var touch={left:0,right:0,up:0,down:0,drift:0};
     var pad=document.createElement("div");
-    pad.style.cssText="display:flex;justify-content:space-between;gap:10px;padding:10px;background:#10182e";
+    pad.className="glPad";pad.style.cssText="display:flex;justify-content:space-between;gap:10px;padding:10px;background:#10182e";
     function padBtn(label,key){var b=document.createElement("button");b.textContent=label;
       b.style.cssText="flex:1;padding:16px 0;font-size:20px;font-weight:800;border:0;border-radius:12px;background:#1e293b;color:#fff;touch-action:none";
       var on=function(e){e.preventDefault();touch[key]=1;},off=function(e){e.preventDefault();touch[key]=0;};
@@ -345,7 +345,7 @@ window.GL_GAMES["worlddrive"]=function(el,api){
     padBtn("◀","left");padBtn("▼ Brake","down");padBtn("🌀 Drift","drift");padBtn("▲ Drive","up");padBtn("▶","right");
     wrap.appendChild(pad);
     var help=document.createElement("div");
-    help.style.cssText="color:#aebedd;font-size:13px;padding:8px 12px;background:#10182e;line-height:1.6";
+    help.className="glHelp";help.style.cssText="color:#aebedd;font-size:13px;padding:8px 12px;background:#10182e;line-height:1.6";
     help.textContent="🚗 Peaceful exploration — no racing, no timers. WASD / Arrows drive · Space+steer = gentle drift · C camera (third / first / front hood / free orbit, drag in free) · V garage · R back to road · P photo · H headlights · M sound. Discover 📍 named places, collect ⭐ stars, watch for ambient traffic — rain/snow reduces grip!";
     wrap.appendChild(help);
 

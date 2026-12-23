@@ -209,10 +209,10 @@ function register(cfg){
              high:{rad:3,seg:24,objs:1.3,pixel:2,shadow:true}}[quality];
       var CH=60;
       var view=document.createElement("div");
-      view.style.cssText="position:relative;width:100%;height:min(68vh,560px);min-height:340px";
+      view.style.cssText="position:relative;width:100%;height:"+(innerWidth<820?"calc(100dvh - 12px)":"min(68vh,560px)")+";min-height:"+(innerWidth<820?"0":"340px");
       wrap.appendChild(view);
       var renderer=new THREE.WebGLRenderer({antialias:quality!=="low"});
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,Q.pixel));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,Q.pixel,(("ontouchstart" in window)||innerWidth<820)?1.5:2));
       renderer.shadowMap.enabled=Q.shadow;
       view.appendChild(renderer.domElement);
       renderer.domElement.style.cssText="width:100%;height:100%;display:block;touch-action:none";
@@ -449,7 +449,7 @@ function register(cfg){
       touchBtns.style.cssText="position:absolute;right:12px;bottom:64px;z-index:6;display:none;flex-direction:column;gap:8px";
       view.appendChild(touchBtns);
       var help=document.createElement("div");
-      help.style.cssText="color:#aebedd;font-size:13px;padding:8px 12px;background:#10182e;line-height:1.6";
+      help.className="glHelp";help.style.cssText="color:#aebedd;font-size:13px;padding:8px 12px;background:#10182e;line-height:1.6";
       help.textContent=cfg.help;wrap.appendChild(help);
       var isTouch=("ontouchstart" in window)||navigator.maxTouchPoints>0;
       if(isTouch){joyBase.style.display="block";touchBtns.style.display="flex";
