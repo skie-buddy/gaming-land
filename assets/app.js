@@ -13,7 +13,7 @@ function beep(f,d){ if(!store.sound)return; try{AC=AC||new (window.AudioContext|
 function card(g){
  const fav=store.fav[g.id]?"❤️":"🤍", best=store.best[g.id];
  return `<article class="card"><div class="thumb" style="background:linear-gradient(135deg,hsl(${g.hue} 80% 32%),hsl(${(g.hue+70)%360} 85% 18%))">${g.emoji}<button class="fav" data-fav="${g.id}" aria-label="Favourite">${fav}</button></div>
- <div class="body"><h3>${g.title}</h3><p>${g.desc}</p><div class="meta"><span class="tag">${g.cat}</span><span class="tag">${g.mode}</span>${g.local2p?'<span class="tag" style="background:#713f12;color:#fde68a">👥 LOCAL 2 PLAYER – ONE KEYBOARD</span>':""}${g.dur?`<span class="tag">⏱ ${g.dur}</span>`:""}${best?`<span class="tag">🏆 ${best}</span>`:""}${store.plays[g.id]?`<span class="tag">▶ ${store.plays[g.id]}</span>`:""}</div></div>
+ <div class="body"><h3>${g.title}</h3><p>${g.desc}</p><div class="meta">${g.ow?`<span class="tag" style="background:#164e63;color:#a5f3fc">🌍 3D OPEN WORLD · ${g.owcat}</span>`:""}<span class="tag">${g.cat}</span><span class="tag">${g.mode}</span>${g.local2p?'<span class="tag" style="background:#713f12;color:#fde68a">👥 LOCAL 2 PLAYER – ONE KEYBOARD</span>':""}${g.dur?`<span class="tag">⏱ ${g.dur}</span>`:""}${best?`<span class="tag">🏆 ${best}</span>`:""}${store.plays[g.id]?`<span class="tag">▶ ${store.plays[g.id]}</span>`:""}</div></div>
  <a class="play" href="#/play/${g.id}">▶ Play</a></article>`;
 }
 function section(title,list,sub){ if(!list.length)return""; return `<h2>${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}<div class="grid">${list.map(card).join("")}</div>`; }
@@ -35,6 +35,7 @@ function home(){
  <section class="hero"><h1>🎮 GAMING <span style="color:#facc15">LAND</span></h1>
  <p>${GL_CATALOGUE.length} free browser games — local 2-player racing & fighting on one keyboard, card battles, board games, strategy, puzzles and more. No download, no account.</p>
  <a class="btn" href="#/all" style="text-decoration:none">▶ Browse all games</a> <a class="btn2" href="#/play/${dg.id}" style="text-decoration:none">🏆 Daily challenge: ${dg.title}</a></section>
+ ${section("🌍 3D OPEN WORLDS – FIVE WORLDS TO EXPLORE",[...GL_CATALOGUE.filter(g=>g.ow)].sort((a,b)=>a.oworder-b.oworder),"Exactly five unique 3D open-world games (Three.js, needs internet once for the 3D engine): racing, adventure, survival, superhero action and farming life. Difficulty select = graphics quality.")}
  ${section("👥 LOCAL MULTIPLAYER – PLAY TOGETHER",GL_CATALOGUE.filter(g=>g.local2p).slice(0,10),"Two friends, one PC, one keyboard: P1 WASD+F/G/R · P2 Arrows+Numpad 1/2/3 (or , . /). No fake online — real same-screen play.")}
  ${section("⭐ Featured Games",GL_CATALOGUE.filter(g=>g.featured))}
  ${section("🏎️ Two Player Racing",GL_CATALOGUE.filter(g=>g.cat==="Racing"&&g.local2p))}
@@ -69,7 +70,7 @@ function list(title,games,sub){ stopGame();
   <span class="sub" id="fCount"></span></div>
  <div id="listGrid"></div>`;
  const draw=()=>{ const pl=$("#fPlayers").value,ct=$("#fCat").value,md=$("#fMode").value,df=$("#fDiff").value,du=$("#fDur").value;
-  const out=games.filter(g=>(!pl||(pl==="2"?g.multi:!g.local2p||g.ai))&&(!ct||g.cat===ct||(ct==="Multiplayer"&&g.multi)||(ct==="Relaxing"&&g.relaxing))&&(!md||(md==="local"?g.multi:md==="ai"?g.ai:true))&&(!df||(g.difficulty||"").includes(df))&&(!du||(du==="quick"?g.quick:!g.quick)));
+  const out=games.filter(g=>(!pl||(pl==="2"?g.multi:!g.local2p||g.ai))&&(!ct||g.cat===ct||(ct==="3D Open Worlds"&&g.ow)||(ct==="Multiplayer"&&g.multi)||(ct==="Relaxing"&&g.relaxing))&&(!md||(md==="local"?g.multi:md==="ai"?g.ai:true))&&(!df||(g.difficulty||"").includes(df))&&(!du||(du==="quick"?g.quick:!g.quick)));
   $("#fCount").textContent=out.length+" games";
   $("#listGrid").innerHTML=out.length?`<div class="grid">${out.map(card).join("")}</div>`:"<p>No games match — try clearing a filter.</p>"; bindFavs(); };
  ["fPlayers","fCat","fMode","fDiff","fDur"].forEach(id=>$("#"+id).onchange=draw); draw(); }
@@ -134,10 +135,10 @@ function router(){
  if(parts[0]==="play") play(parts[1]);
  else if(parts[0]==="all") list("🎮 All Games",GL_CATALOGUE);
  else if(parts[0]==="cat"){ const c=decodeURIComponent(parts[1]||"");
-   list(c+" Games", c==="Multiplayer"?GL_CATALOGUE.filter(g=>g.multi):GL_CATALOGUE.filter(g=>g.cat===c||(c==="Relaxing"&&g.relaxing))); }
+   list(c+" Games", c==="Multiplayer"?GL_CATALOGUE.filter(g=>g.multi):c==="3D Open Worlds"?[...GL_CATALOGUE.filter(g=>g.ow)].sort((a,b)=>a.oworder-b.oworder):GL_CATALOGUE.filter(g=>g.cat===c||(c==="Relaxing"&&g.relaxing))); }
  else if(parts[0]==="my") list("❤️ My Games",GL_CATALOGUE.filter(g=>store.fav[g.id]),"Your favourites, saved on this device");
  else if(parts[0]==="search"){ const q=decodeURIComponent(parts[1]||"").toLowerCase();
-   list("🔍 Results for “"+esc(q)+"”",GL_CATALOGUE.filter(g=>(g.title+" "+g.cat+" "+g.type+" "+g.desc+" "+g.mode+" "+(g.local2p?"local 2 player two player":"")).toLowerCase().includes(q))); }
+   list("🔍 Results for “"+esc(q)+"”",GL_CATALOGUE.filter(g=>(g.title+" "+g.cat+" "+g.type+" "+g.desc+" "+g.mode+" "+(g.local2p?"local 2 player two player":"")+(g.ow?" 3d open world open-world three.js explore "+g.owcat:"")).toLowerCase().includes(q))); }
  else home();
  window.scrollTo(0,0);
 }
