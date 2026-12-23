@@ -61,4 +61,7 @@ G("reaction-battle","Reaction Speed Battle","Sports","2P reaction game","⚡",55
 G("tug-war","Tug of War","Sports","2P button battle","🪢",90,"Mash your key faster than your friend to pull the rope.","casual2p",{family:1,quick:1,controls:"P1 mash F · P2 mash Numpad 1 or ,"})
 );
 })();
+
+// --- Endless World Drive: 3D open world (2026-12-23) ---
+GL_CATALOGUE.push({id:"worlddrive",title:"Endless World Drive",cat:"Adventure",type:"3D open-world driving",emoji:"🌍",hue:150,mode:"Single player",players:"1",dur:"Relaxing ∞",difficulty:"Relaxing",desc:"Drive forever through an endless 3D world — city, village, mountains and countryside, through day and night and all four seasons. No timer, no losing, just drive.",controls:"WASD / Arrows drive · Space handbrake · C camera · R back to road · touch pedals",featured:1,trending:1,relaxing:1,family:1,added:"2026-12-23"});
 window.GL_CATEGORIES=["Action","Racing","Fighting","Adventure","Puzzle","Strategy","Sports","Relaxing","Card Battles","Board Games","Multiplayer"];
