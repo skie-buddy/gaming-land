@@ -1,10 +1,26 @@
 # 🎮 GAMING LAND — The Ultimate Online Gaming Universe
 
-54 free, original, playable browser games. No download, no account, no ads, no gambling.
+55 free, original, playable browser games. No download, no account, no ads, no gambling.
 Progress (favourites, high scores, recently played, achievements) is saved in your
 browser's localStorage only.
 
 **Live (after publish):** https://skie-buddy.github.io/gaming-land/
+
+## 🌍 Endless World Drive (3D open world)
+
+Drive forever through a procedural, endless low-poly 3D world: city
+(buildings, street lights), village (houses, fields), mountains (peaks, pine
+forest, snow caps) and countryside, connected by an infinite road grid.
+Full day/night cycle (sun, moon, stars, headlights, lit windows) and all
+four seasons (spring blossom, summer, autumn colours, winter snow) — auto
+cycling or pick your own with the on-screen buttons. WASD/arrows + Space
+handbrake, C camera (chase / scenic / orbit), R back to road, H headlights,
+M engine sound, touch pedals on mobile, minimap, speedometer, collectable
+stars, no fail state. Difficulty selects graphics quality (Easy=low …
+Hard=high). Built on Three.js 0.149.0, lazy-loaded from the jsDelivr CDN
+(cdnjs fallback) only when this game opens — so this one game needs internet
+on first load and is not available offline; every other game is. It is a
+relaxing procedural drive, not a AAA open-world title.
 
 ## Games
 | Game | Category | Mode | Controls |
@@ -114,7 +130,7 @@ To add genuine online rooms later:
 
 ## Testing report — expansion (2026-12-23)
 - `node --check`: all platform + game/engine files pass.
-- Catalogue: 54 unique entries; every entry's game file exists and registers
+- Catalogue: 55 unique entries; every entry's game file exists and registers
   `GL_GAMES[id]` (script-verified, 0 missing).
 - Engines: board logic 71 tests (minimax, flips, captures, mills, AI-vs-AI
   termination), card logic (energy, synergy, taunt/shield, AI lethal),
