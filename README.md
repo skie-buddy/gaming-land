@@ -1,26 +1,49 @@
 # 🎮 GAMING LAND — The Ultimate Online Gaming Universe
 
-55 free, original, playable browser games. No download, no account, no ads, no gambling.
+59 free, original, playable browser games. No download, no account, no ads, no gambling.
 Progress (favourites, high scores, recently played, achievements) is saved in your
 browser's localStorage only.
 
 **Live (after publish):** https://skie-buddy.github.io/gaming-land/
 
-## 🌍 Endless World Drive (3D open world)
+## 🌍 3D Open Worlds — five unique games (separate category)
 
-Drive forever through a procedural, endless low-poly 3D world: city
-(buildings, street lights), village (houses, fields), mountains (peaks, pine
-forest, snow caps) and countryside, connected by an infinite road grid.
-Full day/night cycle (sun, moon, stars, headlights, lit windows) and all
-four seasons (spring blossom, summer, autumn colours, winter snow) — auto
-cycling or pick your own with the on-screen buttons. WASD/arrows + Space
-handbrake, C camera (chase / scenic / orbit), R back to road, H headlights,
-M engine sound, touch pedals on mobile, minimap, speedometer, collectable
-stars, no fail state. Difficulty selects graphics quality (Easy=low …
-Hard=high). Built on Three.js 0.149.0, lazy-loaded from the jsDelivr CDN
-(cdnjs fallback) only when this game opens — so this one game needs internet
-on first load and is not available offline; every other game is. It is a
-relaxing procedural drive, not a AAA open-world title.
+Exactly five 3D open-world games, in their own homepage section, nav link
+(🌍 3D Open Worlds) and category filter. Difficulty select = graphics quality
+(Easy=low … Hard=high). Built on Three.js 0.149.0, lazy-loaded from the
+jsDelivr CDN (cdnjs fallback) only when a 3D game opens — so these games need
+internet on first load and are not available offline; every other game is.
+Stylised procedural low-poly worlds, not AAA titles.
+
+1. **Open-World Car Exploration** (Driving and Exploration) — peaceful
+   free-roam driving, no racing/timers/opponents. City-selection screen with
+   procedural destinations labelled inspired-by (Tokyo, Shizuoka, Kyoto,
+   Osaka, New York, London, Paris — original procedural themes, NOT real
+   imagery), garage (sports/SUV/off-road/classic/electric), ambient traffic,
+   named discovery locations, cameras third/first/front/free, screenshot
+   button, beach/bridge/tunnel elements, day/night, seasons, weather grip.
+2. **Lost World Explorer** (Adventure) — jungle island, temples, cave,
+   waterfall, swimming, 3 golden statues → temple treasure.
+3. **Wilderness Survival** (Survival) — gather wood/stone/food, hunger/
+   health/energy, craft campfire/axe/shelter, wolves at night, save progress.
+4. **Superhero City** (Action) — original hero, climb/glide/fly, energy
+   blasts, robot enemies, citizen rescues, upgrades.
+5. **Farming and Village Life** (Simulation) — plant/water/harvest, animals,
+   tractor driving, delivery missions, expand your farm.
+
+Character controls: WASD move, mouse-drag camera, Shift run, Space jump,
+E interact, touch joystick + buttons. Driving: WASD/arrows, Space handbrake,
+C camera, R reset, P photo.
+
+### Google 3D Tiles / Cesium / OpenStreetMap (future, optional)
+Real Google Photorealistic 3D Tiles would require the site owner's own
+Google Maps Platform API key (restricted key, secure config — never hardcode
+a key in this repo) plus a coverage check for each city, via CesiumJS.
+No key is available and no paid APIs are used, so nothing is faked: the
+procedural worlds above are fully playable without any key. The car game has
+a marked `loadCesiumMode()` placeholder ready for that future integration.
+OpenStreetMap data is an optional future investigation only; the games do
+not depend on tile servers or keys.
 
 ## Games
 | Game | Category | Mode | Controls |
@@ -130,7 +153,7 @@ To add genuine online rooms later:
 
 ## Testing report — expansion (2026-12-23)
 - `node --check`: all platform + game/engine files pass.
-- Catalogue: 55 unique entries; every entry's game file exists and registers
+- Catalogue: 59 unique entries; every entry's game file exists and registers
   `GL_GAMES[id]` (script-verified, 0 missing).
 - Engines: board logic 71 tests (minimax, flips, captures, mills, AI-vs-AI
   termination), card logic (energy, synergy, taunt/shield, AI lethal),
