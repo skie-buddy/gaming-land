@@ -188,3 +188,6 @@ To add genuine online rooms later:
 - Trending/popular sections use editor flags + your local play counts (no server,
   so no global stats). Daily challenge rotates by date.
 - Sound is simple WebAudio bleeps. Art is original canvas/CSS/emoji — no copyrighted assets.
+
+## Mobile (Chrome / iOS)
+Dedicated mobile shell: compact ☰ pause menu (sound/fullscreen/restart/exit/controls), immersive 100dvh stage with safe-area insets, multi-touch Pointer Events controls (driving: steer left, gas/brake right, small handbrake; action: virtual joystick + A/B/jump; tap games use direct taps), rotate suggestion for landscape games, control preference Auto/Touch/Keyboard, auto-pause + key release on tab switch. 3D defaults to low graphics on touch devices. Physical-device testing still recommended.
